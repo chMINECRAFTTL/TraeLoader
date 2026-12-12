@@ -1,0 +1,9 @@
+{
+  "id": "liquid-glass",
+  "name": "液态玻璃主题",
+  "version": "1.0.0",
+  "description": "为 TRAE 界面带来类似 iOS 液态玻璃的半透明磨砂质感（参考 QQNT 液态玻璃主题的思路实现）",
+  "author": "TraeLoader",
+  "styles": ["style.css"],
+  "scripts": ["inject.js"]
+}

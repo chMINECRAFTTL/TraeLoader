@@ -1,0 +1,119 @@
+/* ============================================================
+ * 液态玻璃主题 (Liquid Glass) for TRAE
+ * 思路参考 QQNT 的 liuli-theme：半透明 + backdrop-filter 磨砂，
+ * 让工作区各面板呈现 iOS 风格的液态玻璃质感。
+ * ============================================================ */
+
+/* ---------- 1. 全局玻璃化色彩变量 ---------- */
+:root,
+.monaco-workbench {
+  --tl-blur: blur(28px) saturate(180%);
+  --tl-tint: rgba(255, 255, 255, 0.05);
+  --tl-border: rgba(255, 255, 255, 0.12);
+
+  --vscode-editorBackground: rgba(24, 24, 32, 0.55) !important;
+  --vscode-editorGroupHeader-tabsBackground: rgba(24, 24, 32, 0.35) !important;
+  --vscode-sideBarBackground: rgba(30, 30, 42, 0.45) !important;
+  --vscode-activityBarBackground: rgba(30, 30, 42, 0.4) !important;
+  --vscode-panelBackground: rgba(30, 30, 42, 0.45) !important;
+  --vscode-statusBarBackground: rgba(30, 30, 42, 0.4) !important;
+  --vscode-titleBar-activeBackground: rgba(30, 30, 42, 0.35) !important;
+  --vscode-titleBar-inactiveBackground: rgba(30, 30, 42, 0.2) !important;
+  --vscode-menuBackground: rgba(36, 36, 50, 0.75) !important;
+  --vscode-inputBackground: rgba(255, 255, 255, 0.06) !important;
+  --vscode-list-hoverBackground: rgba(255, 255, 255, 0.07) !important;
+  --vscode-editorWidgetBackground: rgba(36, 36, 50, 0.75) !important;
+}
+
+/* ---------- 2. 工作区背景：柔和渐变“壁纸” ---------- */
+.monaco-workbench {
+  background:
+    radial-gradient(1200px 800px at 15% -10%, rgba(96, 118, 255, 0.28), transparent 60%),
+    radial-gradient(1000px 700px at 110% 20%, rgba(255, 96, 190, 0.18), transparent 55%),
+    radial-gradient(900px 900px at 50% 120%, rgba(64, 200, 255, 0.16), transparent 60%),
+    linear-gradient(160deg, #12121c 0%, #171726 50%, #101018 100%) !important;
+}
+
+/* ---------- 3. 各面板磨砂玻璃 ---------- */
+.monaco-workbench .part.titlebar,
+.monaco-workbench .part.activitybar,
+.monaco-workbench .part.sidebar,
+.monaco-workbench .part.auxiliarybar,
+.monaco-workbench .part.panel,
+.monaco-workbench .part.statusbar,
+.monaco-workbench .part.editor > .container .editor-group-container > .title,
+.monaco-workbench .part.editor > .container .editor-group-container {
+  backdrop-filter: var(--tl-blur);
+  -webkit-backdrop-filter: var(--tl-blur);
+  background-color: var(--tl-tint) !important;
+}
+
+/* 面板与编辑器之间的分隔：细亮边，更像玻璃切片 */
+.monaco-workbench .part.titlebar,
+.monaco-workbench .part.statusbar,
+.monaco-workbench .part.panel,
+.monaco-workbench .part.sidebar,
+.monaco-workbench .part.auxiliarybar {
+  border-color: var(--tl-border) !important;
+}
+
+/* 编辑器内容区半透明（覆盖 monaco 自身背景层） */
+.monaco-editor,
+.monaco-editor .background,
+.monaco-editor .margin,
+.monaco-editor .monaco-editor-overlaymessage {
+  background-color: transparent !important;
+}
+.monaco-editor .view-overlays,
+.monaco-editor .view-lines {
+  background-color: transparent !important;
+}
+
+/* 标签栏 */
+.monaco-workbench .part.editor > .container .editor-group-container > .title .tabs-container {
+  backdrop-filter: var(--tl-blur);
+  -webkit-backdrop-filter: var(--tl-blur);
+}
+.monaco-workbench .editor-tabs > .tabs-container > .tab {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px 10px 0 0;
+}
+.monaco-workbench .editor-tabs > .tabs-container > .tab.active {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- 4. 浮动元素：菜单 / 命令面板 / 提示 ---------- */
+.monaco-menu,
+.context-view,
+.quick-input-widget,
+.monaco-editor .suggest-widget,
+.monaco-hover,
+.hover-contents,
+.monaco-dialog-box,
+.custom-actionbar-popup {
+  backdrop-filter: var(--tl-blur);
+  -webkit-backdrop-filter: var(--tl-blur);
+  border: 1px solid var(--tl-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45) !important;
+  overflow: hidden;
+}
+
+.quick-input-widget {
+  background-color: rgba(36, 36, 50, 0.72) !important;
+}
+
+/* 圆角窗口阴影（macOS 风格） */
+.monaco-workbench {
+  border-radius: 0;
+}
+
+/* ---------- 5. 可读性保护 ---------- */
+/* 保证文本在磨砂背景上仍有对比度 */
+.monaco-editor,
+.monaco-workbench .part.sidebar .split-view-view,
+.monaco-workbench .part.panel {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
